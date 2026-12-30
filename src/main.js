@@ -2,13 +2,15 @@
 // in scenes under src/scenes/.
 
 import { BootScene } from './scenes/BootScene.js';
-import { themeValue } from './theme.js';
+import { MenuScene } from './scenes/MenuScene.js';
+import { GameScene } from './scenes/GameScene.js';
+import { PALETTE } from './palette.js';
 
 // On window so the running game can be inspected from outside the module graph.
 window.game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'stage',
-  backgroundColor: themeValue('--bg'),
+  backgroundColor: PALETTE.bg,
 
   scale: {
     // The panel can be any shape, a phone's or a wide window's, and can change
@@ -36,5 +38,5 @@ window.game = new Phaser.Game({
     activePointers: 3
   },
 
-  scene: [BootScene]
+  scene: [BootScene, MenuScene, GameScene]
 });
